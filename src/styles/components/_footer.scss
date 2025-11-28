@@ -1,0 +1,24 @@
+@use '../partials/variables' as v;
+
+.footer {
+  margin-top: auto;
+  border-top: 1px solid v.$color-border;
+  background: rgba(0,0,0,0.15);
+}
+
+.footer__container {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem 0;
+}
+
+.footer__copy { color: v.$color-text-muted; margin: 0; }
+.footer__top { color: v.$color-accent; font-weight: 600; }
+.footer__top:hover { text-decoration: underline; }
+
+@media (min-width: v.$bp-md) {
+  .footer__container { flex-direction: row; justify-content: space-between; }
+}

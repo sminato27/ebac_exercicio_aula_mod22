@@ -1,0 +1,18 @@
+@use '../partials/variables' as v;
+@use '../partials/mixins' as m;
+
+.about { padding: 2.5rem 0; }
+
+.about__container {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  @media (min-width: v.$bp-md) { grid-template-columns: 1.1fr .9fr; align-items: center; }
+}
+
+.about__description { color: v.$color-text-muted; }
+
+.about__list { margin-top: 1rem; display: grid; gap: .5rem; }
+.about__item { @include m.card; padding: .75rem 1rem; }
+
+.about__image { @include m.card; border-radius: v.$radius; overflow: hidden; border: none; }

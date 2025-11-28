@@ -1,0 +1,30 @@
+@use '../partials/variables' as v;
+@use '../partials/mixins' as m;
+
+.countdown { padding: 2.5rem 0; }
+
+.countdown__container { text-align: center; }
+.countdown__title { margin-bottom: 1rem; }
+
+.countdown__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  gap: .75rem;
+  justify-items: center;
+  @media (min-width: v.$bp-md) {
+    grid-template-columns: repeat(4, minmax(130px, 1fr));
+    gap: 1rem;
+  }
+}
+
+.countdown__unit {
+  @include m.card;
+  width: 100%;
+  padding: 1rem;
+  text-align: center;
+}
+
+.countdown__number { display: block; font-size: clamp(1.75rem, 6vw, 2.5rem); font-weight: 700; }
+.countdown__label { display: block; color: v.$color-text-muted; font-weight: 600; letter-spacing: .5px; }
+
+.countdown__message { margin-top: 1rem; color: v.$color-accent; font-weight: 700; }

@@ -1,0 +1,13 @@
+@use '../partials/variables' as v;
+@use '../partials/mixins' as m;
+
+.cta { padding: 2.5rem 0 3rem; text-align: center; }
+
+.cta__container { @include m.card; padding: 1.5rem; }
+.cta__title { margin: 0 0 .5rem; }
+.cta__subtitle { color: v.$color-text-muted; margin-bottom: 1rem; }
+.cta__button { margin-top: .25rem; }
+
+@media (min-width: v.$bp-md) {
+  .cta__container { padding: 2rem; }
+}

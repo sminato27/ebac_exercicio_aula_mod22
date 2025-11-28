@@ -1,0 +1,20 @@
+@use '../partials/variables' as v;
+@use './buttons';
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: saturate(140%) blur(8px);
+  background: linear-gradient(to bottom, rgba(15,16,32,0.8), rgba(15,16,32,0.5));
+  border-bottom: 1px solid v.$color-border;
+}
+
+.header__container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.header__brand { font-weight: 700; letter-spacing: .2px; }
+.header__nav { display: none; gap: .75rem; align-items: center; }
+.header__link { padding: .5rem .75rem; border-radius: .5rem; color: v.$color-text-muted; }
+.header__link:hover { background: rgba(255,255,255,0.06); color: v.$color-text; }
+.header__link--cta { @extend .button; @extend .button--ghost; padding: .5rem .9rem; }
+
+@media (min-width: v.$bp-md) { .header__nav { display: flex; } }
